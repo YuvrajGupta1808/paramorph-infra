@@ -14,9 +14,9 @@ No code yet. Apart from this README, the repo holds only shared setup files, suc
 
 ### Planned
 
-- Put the app online on Google ([REL-1](https://github.com/YuvrajGupta1808/paramorph-studio/blob/develop/docs/product-requirements.md#rel-putting-it-online)).
+- Describe the database that the server needs.
 - Go back to the last good version when a release fails ([REL-6](https://github.com/YuvrajGupta1808/paramorph-studio/blob/develop/docs/product-requirements.md#rel-putting-it-online)).
-- Describe the database and the file storage that the server needs.
+- Put the app online on Google ([REL-1](https://github.com/YuvrajGupta1808/paramorph-studio/blob/develop/docs/product-requirements.md#rel-putting-it-online)).
 
 ## Run and test
 
