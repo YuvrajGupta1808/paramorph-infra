@@ -1,6 +1,6 @@
 # paramorph-infra
 
-The place for the Google Cloud setup of Paramorph, which will be written as files instead of clicks in a web page. It is part of [Paramorph Studio](https://github.com/YuvrajGupta1808/paramorph-studio), an open-source CAD app (a program for designing parts) for single 3D parts, and a personal project by Yuvraj Gupta.
+The place for the Google Cloud Platform setup of Paramorph, which will be written as files instead of clicks in a web page. It is part of [Paramorph Studio](https://github.com/YuvrajGupta1808/paramorph-studio), an open-source CAD app (a program for designing parts) for single 3D parts, and a personal project by Yuvraj Gupta.
 
 ## Why it is a separate repo
 
@@ -10,7 +10,7 @@ The goal is that every server, database and setting on Google Cloud comes from f
 
 ### Works today
 
-No Google Cloud setup yet. Apart from this README, the repo holds only files that Paramorph repos share, such as the CI workflows (automatic checks on GitHub), the coding rules in `CLAUDE.md` and the template for plans. Paramorph is not online yet.
+No Google Cloud Platform setup yet. Apart from this README, the repo holds only files that Paramorph repos share, such as the CI workflows (automatic checks on GitHub), the coding rules in `CLAUDE.md` and the template for plans. Paramorph is not online yet.
 
 ### Planned
 
