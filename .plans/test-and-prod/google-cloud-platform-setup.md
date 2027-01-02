@@ -7,7 +7,7 @@ Both environments are made from the same Terraform files with different values, 
 Checked at Google on 2027-01-01, by reading only:
 
 - The project `paramorph` exists and is connected to the billing account. It holds no storage, no service accounts and no Firebase, and the owner is its only user.
-- It has a monthly cap of $300 on Google's AI service, and nothing of Paramorph runs there.
+- It has a monthly [cap](costs-and-limits.md#caps-what-stops-by-itself) on Google's AI service, and nothing of Paramorph runs there.
 - No project for `test` exists.
 - The Google account belongs to no organization, so rules for several projects at once are not available.
 
@@ -30,12 +30,14 @@ Everything that has a region is in `us-central1`. Emails go through Resend, whic
 
 ```text
 owner/                  Run by the owner only, from the owner's computer
-modules/environment/    One environment: everything in the table above
+modules/environment/    One environment: server, migration job, database, secrets, stored images
 environments/test/      Calls the module with the values of test
 environments/prod/      Calls the module with the values of prod
 scripts/                Spend caps, database users
 tests/                  Terraform's own tests, with made-up providers
 ```
+
+In step 1 the module is still empty, so the release of `infra` shows an empty list. It is run anyway, to prove that the sign-in and the approval work.
 
 `owner/` holds what is above a single environment, or what a CI job must never be able to change:
 
@@ -48,7 +50,7 @@ tests/                  Terraform's own tests, with made-up providers
 - from step 2a, the connection of the domain to the app and the server,
 - from step 2b, the right of the server to ask the AI.
 
-Its own state gets a separate storage in `paramorph`, which no account of GitHub may open. The first run makes this storage and switches on the interface for budgets there. Until then the state is a file on the owner's computer. Everything else for `prod` is applied only after the checks in `test`.
+Its own state gets a separate storage in `paramorph`, which no account of GitHub may open. The first run makes this storage and switches on the interface for budgets there. Until then the state is a file on the owner's computer, which [`.gitignore` keeps out of git](README.md#pull-requests-in-order). Everything else for `prod` is applied only after the checks in `test`.
 
 The ID of the billing account comes from an environment variable and is not in git, because this repo is public.
 
@@ -83,7 +85,7 @@ Two things cannot be Terraform files:
 
 ## The addresses
 
-Step 2a connects `<domain>` to Firebase Hosting, and `api.<domain>` directly to Cloud Run. Google calls the second one a [preview that it does not recommend for production](https://docs.cloud.google.com/run/docs/mapping-custom-domains), because it can be slow. The recommended load balancer costs about $18 more a month. The app itself does not depend on it, only login, credits and the AI.
+Step 2a connects `<domain>` to Firebase Hosting, and `api.<domain>` directly to Cloud Run. Google calls the second one a [preview that it does not recommend for production](https://docs.cloud.google.com/run/docs/mapping-custom-domains), because it can be slow. The recommended load balancer [costs more](costs-and-limits.md#larger-sizes-when-they-are-needed). The app itself does not depend on it, only login, credits and the AI.
 
 The free addresses of step 1 cannot carry the login. The [sign-in plan](https://github.com/YuvrajGupta1808/paramorph-studio/blob/develop/.plans/sign-in-and-credits/infra.md#why-the-server-has-its-own-address) gives the reasons.
 
@@ -95,7 +97,7 @@ A browser treats `test.<domain>` and `<domain>` as the same site. So the cookie 
 - The `prod` server accepts changes only from the exact address in its own `PARAMORPH_APP_URL`, and only with its own anti-forgery token.
 - Only merged code runs in `test`.
 
-Anybody who finds the address of `test` can open it and, from step 2a, sign up there. It is kept out of search engines with the header `X-Robots-Tag: noindex`. Both environments share one `firebase.json`, so the release to `test` adds this header to its copy. No real person's data belongs in `test`, and its AI limit is small.
+Anybody who finds the address of `test` can open it. Signing up there works only for [the addresses that the owner lists](settings-and-ai.md#secrets). It is kept out of search engines with the header `X-Robots-Tag: noindex`. Both environments share one `firebase.json`, so the release to `test` adds this header to its copy. No real person's data belongs in `test`, and its AI limit is small.
 
 ## How it is tested
 
@@ -104,6 +106,7 @@ Anybody who finds the address of `test` can open it and, from step 2a, sign up t
 - the database lets in a network, or has no protection against deletion while `is_deletion_allowed` is off,
 - a secret has a value in the files,
 - more than two copies of the server may run,
+- the database has another size than `db-f1-micro`, or its storage may grow above 20 GB. A larger size changes this test in the same pull request,
 - `test` and `prod` name the same project, database, secret or account,
 - the rights of a GitHub account accept another repo, branch or environment,
 - a part of step 2 is made while its switch is off.

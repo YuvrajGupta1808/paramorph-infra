@@ -10,7 +10,7 @@ The goal is that every server, database and setting on Google Cloud comes from f
 
 ### Works today
 
-No Google Cloud Platform setup yet. Apart from this README, the repo holds only files that Paramorph repos share, such as the CI workflows (automatic checks on GitHub), the coding rules in `CLAUDE.md` and the template for plans. Paramorph is not online yet.
+No Google Cloud Platform setup yet. Apart from this README and the [plan for test and prod](.plans/test-and-prod/README.md), the repo holds only files that Paramorph repos share, such as the CI workflows (automatic checks on GitHub), the coding rules in `CLAUDE.md` and the template for plans. Paramorph is not online yet.
 
 ### Planned
 

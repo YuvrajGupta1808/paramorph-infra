@@ -40,7 +40,7 @@ flowchart LR
 
 - The approval belongs to the [environment](#the-environments-on-github) `prod`.
 - GitHub sends the owner an email when a release waits. Each repo with a change asks once, so a week has at most three approvals.
-- For `infra`, the list of what would be created, changed or removed is shown before the approval. It shows names only, because the logs of a public repo are public. After the approval exactly that list is carried out, and nothing newer. The full list can hold private values, so it waits in a private storage of `prod` and is deleted after 30 days.
+- For `infra`, the list of what would be created, changed or removed is shown before the approval. It shows names only, because the logs of a public repo are public. After the approval exactly that list is carried out, and nothing newer. A list also holds the server's image and its share of visitors from the day it was made. So when `server` was released in between, the release stops, and the list is made again. The full list can hold private values, so it waits in a private storage of `prod` and is deleted after 30 days.
 - An urgent fix on a `hotfix/` branch goes the same way, because it also ends in `main`.
 - Two releases of one repo never run at the same time in one environment.
 - After the approval a release first checks that its commit is still the newest on `main`. If not, it stops, so an old release that waited cannot replace a newer one.
@@ -107,4 +107,5 @@ For `prod`: a release is rejected once, and nothing changes. An older release th
 
 - **Nobody approves.** GitHub ends a waiting release after 30 days. `prod` stays as it is, and the next merge asks again.
 - **A database change works in `test` and fails in `prod`**, because the data differs. The release stops before the new server starts, and the old one goes on.
+- **`server` is released while a list of `infra` waits.** Carrying the list out could bring back the older server, so the `infra` release stops.
 - **`app` is approved before `server`.** A new screen may then call a route that is missing, and shows its error message. Drawing goes on.
